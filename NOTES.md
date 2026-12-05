@@ -20,6 +20,7 @@ From the hub's own card for itself: "So I can find the things I have made, and s
 - 2026-11-11: New demo pages `templates/` (the gallery closed on 2026-11-10; uses its intro video with "Creative 1 Media" taken out: the label at 0:15 now reads "Created by Cru", and the small "From Cru Creative 1 Media" line on the gallery page at 1:13 to 1:19 now reads "From Cru") and `slideshow/` (46 second film plus the real screens, shown with a made-up sample project so no family photo is ever public; film source is in `~/AI Projects/slideshow-creator/explainer-film`). Mark: no "Creative 1 Media" anywhere on this site, say "created by Cru".
 - 2026-11-11: "Product Development Framework" is now "Ministry Product Framework" (mpf.crutastic.com), with new wording and a new screenshot. Its database row still had the old title and text, so it must be changed there too (edit mode, or the service key).
 - 2026-11-16: AI Hub card now links to https://aihub.crutastic.com, marked "(login)" because it needs a Cru staff sign in. The old cruglobal.github.io link is being shut off.
+- 2026-12-04: Director Mode card added at the top of main (file only, no database row). Links: the website and the public GitHub code. Says "family trip videos," not the trip or names. `learned` left empty for Mark.
 
 ## Ideas for later
 - A "projects I'm working on" section for unfinished work (Mark floated it, deferred 2026-10-10; raise it, don't build it).

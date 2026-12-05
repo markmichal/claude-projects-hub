@@ -23,6 +23,20 @@
 window.HUB_PROJECTS = {
   main: [
     {
+      id: 'director-mode',
+      title: 'Director Mode',
+      created: '2026-12-04',
+      what: 'A free video editor for Mac that I make videos in with Claude. I bring the photos and clips and say what I want. Claude does about 95% of the editing, and I add the finishing touches. You direct. AI edits.',
+      why: 'It grew out of the editor I built for our family trip videos. Now anyone with Claude can set it up from one message and make beautiful videos together with their own Claude.',
+      learned: '',
+      status: 'Live',
+      statusVariant: 'success',
+      url: 'https://directormode.wonkyforge.com',
+      device: 'laptop',
+      accent: 'var(--cs-color-navy)',
+      shot: 'director-mode.jpg'
+    },
+    {
       id: 'slideshow-creator',
       title: 'Slideshow Creator',
       created: '2026-11-04',

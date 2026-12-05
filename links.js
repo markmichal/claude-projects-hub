@@ -21,6 +21,12 @@
    none   for a project with nothing to open: a short line saying why.
 */
 window.HUB_LINKS = {
+  'director-mode': {
+    links: [
+      { label: 'Open the site', url: 'https://directormode.wonkyforge.com' },
+      { label: 'See the code on GitHub', url: 'https://github.com/markmichal/director-mode' }
+    ]
+  },
   'slideshow-creator': {
     demo: 'slideshow/',
     links: [{ label: 'Open the app', note: 'private', url: 'http://localhost:4760' }]
