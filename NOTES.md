@@ -21,6 +21,7 @@ From the hub's own card for itself: "So I can find the things I have made, and s
 - 2026-11-11: "Product Development Framework" is now "Ministry Product Framework" (mpf.crutastic.com), with new wording and a new screenshot. Its database row still had the old title and text, so it must be changed there too (edit mode, or the service key).
 - 2026-11-16: AI Hub card now links to https://aihub.crutastic.com, marked "(login)" because it needs a Cru staff sign in. The old cruglobal.github.io link is being shut off.
 - 2026-12-04: Director Mode card added at the top of main (file only, no database row). Links: the website and the public GitHub code. Says "family trip videos," not the trip or names. `learned` left empty for Mark.
+- 2026-12-05: Mark could not see the new card after the push (browsers keep a saved copy of `projects.js` for up to 10 minutes). The hub page now loads its own files with `?v=<date>` on the end. Change that date in `index.html` whenever a card or link changes, so browsers fetch the new list.
 - 2026-12-05: Voice Journal card added (file only, no database row) with a public page `voicejournal/`. Links: the demo page, then the real claude.ai artifact marked "(private)". Phone screens are drawn by `voicejournal/screens.html` from a copy of the app's styles (`voicejournal/app.css`) with made-up entries; recapture at 390x847, scale 2.3. Never put real journal text here. Mark: leave `learned` off this one.
 
 ## Ideas for later
