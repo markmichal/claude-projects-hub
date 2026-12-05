@@ -28,7 +28,7 @@ window.HUB_LINKS = {
   'director-mode': {
     links: [
       { label: 'Open the site', url: 'https://directormode.wonkyforge.com' },
-      { label: 'See the code on GitHub', url: 'https://github.com/markmichal/director-mode' }
+      { label: 'See the code on GitHub', url: 'https://github.com/WonkyForge/director-mode' }
     ]
   },
   'slideshow-creator': {
