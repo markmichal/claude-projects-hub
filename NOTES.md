@@ -21,6 +21,7 @@ From the hub's own card for itself: "So I can find the things I have made, and s
 - 2026-11-11: "Product Development Framework" is now "Ministry Product Framework" (mpf.crutastic.com), with new wording and a new screenshot. Its database row still had the old title and text, so it must be changed there too (edit mode, or the service key).
 - 2026-11-16: AI Hub card now links to https://aihub.crutastic.com, marked "(login)" because it needs a Cru staff sign in. The old cruglobal.github.io link is being shut off.
 - 2026-12-04: Director Mode card added at the top of main (file only, no database row). Links: the website and the public GitHub code. Says "family trip videos," not the trip or names. `learned` left empty for Mark.
+- 2026-12-05: Voice Journal card added (file only, no database row) with a public page `voicejournal/`. Links: the demo page, then the real claude.ai artifact marked "(private)". Phone screens are drawn by `voicejournal/screens.html` from a copy of the app's styles (`voicejournal/app.css`) with made-up entries; recapture at 390x847, scale 2.3. Never put real journal text here. Mark: leave `learned` off this one.
 
 ## Ideas for later
 - A "projects I'm working on" section for unfinished work (Mark floated it, deferred 2026-10-10; raise it, don't build it).
@@ -133,6 +134,7 @@ Projects only Mark can open (or that are closed), so each has a public page here
 - `store/` the Cru Store dashboard, with invented numbers
 - `templates/` Design Templates, with its intro video (Creative 1 Media taken out)
 - `slideshow/` Slideshow Creator, with a 46 second film and screens from a made-up sample project
+- `voicejournal/` Voice Journal, with phone screens and a before-and-after, all made-up entries
 
 `showcase.css` is the shared look for the last three. `thrive/` keeps its own
 copy on purpose: it is a working sample with buttons that respond, not a
