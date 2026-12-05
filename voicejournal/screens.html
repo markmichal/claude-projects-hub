@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Journal sample screens</title>
+<!-- The source for the phone pictures on index.html. Every word here is made
+     up. Open screens.html?s=record (or saving, detail, light) and
+     capture it at 390 by 847. Nothing from the real journal ever goes here. -->
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="app.css">
+<style>
+.app{height:100vh}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:14px 30px 0;font:600 15px Inter,sans-serif;flex:none}
+.sbar i{display:inline-block;width:24px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative;opacity:.9}
+.sbar i::after{content:"";position:absolute;inset:1.5px 4px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.view{display:none}
+body.s-record #vRecord, body.s-entries #vEntries, body.s-light #vEntries, body.s-detail #vDetail, body.s-saving #vRecord{display:flex}
+.overlay{display:none}
+body.s-saving .overlay{display:grid}
+#text{overflow:hidden}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="sbar"><span>9:41</span><i></i></div>
+
+<section class="view" id="vRecord">
+  <h1 class="kicker">Thursday, December 3</h1>
+  <div class="ring on"><div>7:42</div></div>
+  <div class="status"><div class="dot on"></div><b>Listening</b><span>last words 2s ago</span></div>
+  <textarea id="text" aria-label="Your words">Okay so, um, I want to think out loud about the spring retreat. I keep going back and forth, back and forth on whether we go back to the lake or, like, try somewhere closer.
+
+The lake was great last year. The students loved the dock and the fire pit, but the drive was almost three hours and, uh, two of the vans had trouble.
+
+So some things I know. The students want to be outside. Parents want it to cost less than last year. And the leaders need a real break, not just a different place to work. So what should I do</textarea>
+  <div class="meta"><div>1,084 words</div><div>Live mic available</div></div>
+  <div class="actions"><button type="button" class="btn alt">Pause</button><button type="button" class="btn">Stop and save</button></div>
+  <div class="row2"><span></span></div>
+</section>
+
+<section class="view" id="vEntries">
+  <div class="head">
+    <h2 class="title">Entries</h2>
+    <div class="seg"><button type="button" id="bAuto" aria-pressed="true">Auto</button><button type="button" id="bLight">Light</button><button type="button">Dark</button></div>
+  </div>
+  <div style="margin-top:10px;font-size:14px"><a href="#">Open the December doc</a></div>
+  <div>
+    <div class="month">December 2026</div>
+    <button type="button" class="entry"><div class="d">Dec 3</div><div class="t">Lake or closer to home?</div><div class="s">Thinking through where the spring retreat should go, and what matters most.</div></button>
+    <button type="button" class="entry"><div class="d">Dec 1</div><div class="t">A slow, good Monday</div><div class="s">Grateful for a quiet morning, a long walk and a hard talk that went well.</div></button>
+    <div class="month">November 2026</div>
+    <button type="button" class="entry"><div class="d">Nov 28</div><div class="t">Thanksgiving leftovers and lists</div><div class="s">Things I am thankful for this year, and one thing I want to change.</div></button>
+    <button type="button" class="entry"><div class="d">Nov 24</div><div class="t">Too many yeses</div><div class="s">Why my calendar filled up, and how to say no kindly next time.</div></button>
+    <button type="button" class="entry"><div class="d">Nov 19</div><div class="t">What a new volunteer taught me</div><div class="s">A first-time helper asked a simple question I could not stop thinking about.</div></button>
+  </div>
+</section>
+
+<section class="view" id="vDetail">
+  <div class="dhead">
+    <button type="button" class="small">← Entries</button>
+    <div class="seg"><button type="button" aria-pressed="true">Cleaned</button><button type="button" aria-pressed="false">Raw</button></div>
+  </div>
+  <div class="kicker" style="text-align:left;margin-top:16px">Dec 3, 2026</div>
+  <h2 class="title" style="margin-top:8px;font-size:28px">Lake or closer to home?</h2>
+  <div class="body">
+    <p>I want to think out loud about the spring retreat. I keep going back and forth on whether we go back to the lake or try somewhere closer.</p>
+    <p>The lake was great last year. The students loved the dock and the fire pit, but the drive was almost three hours and two of the vans had trouble.</p>
+    <p class="h">Some things I know</p>
+    <ul><li>The students want to be outside.</li><li>Parents want it to cost less than last year.</li><li>The leaders need a real break, not just a different place to work.</li></ul>
+    <p class="h">What should I do?</p>
+    <p>Call the camp near town on Monday and ask about April. If it has a field and a fire pit, that might be enough.</p>
+    <p style="font-style:italic">Lord, give me wisdom here. Help me care more about the students meeting you than about finding the perfect place. Amen.</p>
+  </div>
+</section>
+
+<nav class="tabs">
+  <button type="button" id="tRec">Record</button>
+  <button type="button" id="tEnt">Entries</button>
+</nav>
+
+<div class="overlay">
+  <div class="card">
+    <div class="ring on" style="width:96px;height:96px;margin:0 auto"><div style="width:76px;height:76px;font-size:14px">Saving</div></div>
+    <ul class="steps"><li class="done">Cleaning up your words</li><li class="now">Saving the entry</li><li>Adding it to Journal 26-12</li></ul>
+  </div>
+</div>
+</div>
+<script>
+const s = new URLSearchParams(location.search).get('s') || 'record';
+document.body.className = 's-' + s;
+if (s === 'light') { document.documentElement.setAttribute('data-theme', 'light'); bAuto.setAttribute('aria-pressed','false'); bLight.setAttribute('aria-pressed','true'); }
+document.getElementById(s === 'record' || s === 'saving' ? 'tRec' : 'tEnt').setAttribute('aria-current', 'page');
+</script>
+</body>
+</html>

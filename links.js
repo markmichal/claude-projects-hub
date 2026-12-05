@@ -21,6 +21,10 @@
    none   for a project with nothing to open: a short line saying why.
 */
 window.HUB_LINKS = {
+  'voice-journal': {
+    demo: 'voicejournal/',
+    links: [{ label: 'Open the app', note: 'private', url: 'https://claude.ai/artifact/T66mytwpho4UYqDviiwgTx' }]
+  },
   'director-mode': {
     links: [
       { label: 'Open the site', url: 'https://directormode.wonkyforge.com' },

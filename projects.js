@@ -23,6 +23,20 @@
 window.HUB_PROJECTS = {
   main: [
     {
+      id: 'voice-journal',
+      title: 'Voice Journal',
+      created: '2026-12-04',
+      what: 'My own journal app on my phone. I talk for 10 to 20 minutes, Claude cleans up my words so they read like I wrote them, and the entry goes into my monthly Google Doc journal.',
+      why: 'I think best out loud, but a raw transcript is messy to read and slow to type up. Now I just talk, and a clean entry in my own words is waiting in my journal.',
+      learned: '',
+      status: 'In use',
+      statusVariant: 'information',
+      url: 'voicejournal/',
+      device: 'phone',
+      accent: 'var(--cs-color-navy)',
+      shot: 'voice-journal.jpg'
+    },
+    {
       id: 'director-mode',
       title: 'Director Mode',
       created: '2026-12-04',

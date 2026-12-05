@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Journal: what it is</title>
+<meta name="description" content="My own voice journal, built with Claude. I talk for 10 to 20 minutes, Claude cleans up my words, and the entry goes into my monthly Google Doc journal. Shown with made-up sample entries.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../showcase.css">
+<style>
+/* The app's own "Night" look: deep navy with one amber accent. */
+:root { --bg: #FBFAF7; --fg: #1B1F2A; --muted: #5B6475; --line: #E3DED2; --orange: #E39A33; --orange-ink: #8F5A0C; --night: #121722; }
+.sample-bar { background: var(--night); }
+.sample-bar a { color: #F2B35E; }
+header h1 span { color: #B87618; }
+.step-n { background: #F2B35E; color: var(--night); }
+.hint { background: #FDF4E6; border-color: #F1DDBB; border-left-color: #E39A33; }
+
+/* Phones in a row. Two across on a phone, four on a wide screen. */
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+@media (max-width: 860px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; } }
+.phone { background: #0B0E15; border-radius: 34px; padding: 8px; box-shadow: 0 18px 40px rgba(18,23,34,.22); }
+.phone img { display: block; width: 100%; border-radius: 27px; }
+@media (max-width: 860px) { .phone { border-radius: 26px; padding: 6px; } .phone img { border-radius: 21px; } }
+figure { margin: 0; }
+figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+figcaption b { display: block; color: var(--fg); font: 700 15px var(--display); margin-bottom: 3px; }
+
+/* Raw words next to the cleaned entry. */
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 18px; }
+.compare > div { border-radius: 14px; padding: 18px 20px; }
+.compare h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.compare .raw { background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+.compare .raw p { margin: 0 0 10px; }
+.compare .raw s { text-decoration-color: #B3261E; color: #B3261E; }
+.compare .clean { background: var(--night); color: #E8EAF0; }
+.compare .clean h3 { color: #9AA3B5; }
+.compare .clean p { margin: 0 0 10px; }
+.compare .clean .h { font-weight: 700; margin-top: 14px; }
+.compare .clean ul { margin: 0 0 10px; padding-left: 20px; }
+.compare .clean em { color: #F2B35E; }
+
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 22px; margin: 18px 0 0; padding: 0; list-style: none; }
+.rules li { padding-left: 26px; position: relative; font-size: 15px; }
+.rules li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: #E39A33; }
+.rules li.no::before { background: #B3261E; }
+</style>
+</head>
+<body>
+
+<div class="sample-bar"><div>
+  <b>This one is just for me.</b>
+  <span>The real app runs inside my own Claude account and writes to my private journal. Every entry on this page is made up.</span>
+</div></div>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Voice Journal</p>
+  <h1>Talk it out. <span>Read it back.</span></h1>
+  <p class="lede">My own journal app. I talk for 10 to 20 minutes, Claude cleans up my words so they read like I wrote them, and the entry goes into the same monthly Google Doc journal I already keep.</p>
+</header>
+
+<div class="ba">
+  <div class="before">
+    <h3>The problem</h3>
+    <p>I think out loud. Talking through my day or a hard decision helps me more than staring at a blank page.</p>
+    <p>But spoken words come out messy: "um", false starts, saying the same thing twice. Reading a raw transcript later is no fun, and typing it all up takes longer than the talking did.</p>
+  </div>
+  <div class="after">
+    <h3>What I made</h3>
+    <p>A small app on my phone. I tap Start talking and think out loud. When I stop, Claude tidies up my words without changing what I said.</p>
+    <p>The clean entry saves in the app and lands in that month's journal doc in Google Drive, dated and formatted, with nothing to copy or paste.</p>
+  </div>
+</div>
+
+<h2>How it works</h2>
+<p>Four steps, and I only do the first one.</p>
+<div class="steps">
+  <div class="step"><span class="step-n">1</span><h3>I talk</h3><p>A big timer and a "Listening" light, so I can just think out loud. Pause any time.</p></div>
+  <div class="step"><span class="step-n">2</span><h3>Claude cleans it up</h3><p>It takes out the filler and repeats, and fixes broken grammar. My words, my order, my voice.</p></div>
+  <div class="step"><span class="step-n">3</span><h3>It saves in the app</h3><p>Every entry is listed by month, with a title and a one-line summary so I can find it again.</p></div>
+  <div class="step"><span class="step-n">4</span><h3>It goes in my journal</h3><p>Added to that month's Google Doc, inside a folder for the year. A new doc starts itself each month.</p></div>
+</div>
+
+<h2>The real screens</h2>
+<p>The app as it looks on my phone, filled with made-up sample entries.</p>
+<div class="phones">
+  <figure>
+    <div class="phone"><img src="record.jpg" alt="The record screen: a timer ring at 7 minutes 42, a Listening light, the spoken words filling in below, and Pause and Stop and save buttons" loading="lazy"></div>
+    <figcaption><b>Talking</b>The words fill in as I speak. "Last words 2s ago" tells me it is still hearing me.</figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><img src="saving.jpg" alt="The saving screen: three steps, Cleaning up your words, Saving the entry, Adding it to Journal 26-12" loading="lazy"></div>
+    <figcaption><b>Saving</b>It shows each step, so I know when it has reached my Google Doc.</figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><img src="detail.jpg" alt="A cleaned up entry titled Lake or closer to home, with paragraphs, a heading and a bulleted list" loading="lazy"></div>
+    <figcaption><b>The entry</b>Clean paragraphs, plus headings and bullets when I am working something through. The Raw switch shows exactly what I said.</figcaption>
+  </figure>
+  <figure>
+    <div class="phone"><img src="light.jpg" alt="The Entries list in light mode, grouped by month, each with a date, title and one-line summary" loading="lazy"></div>
+    <figcaption><b>Entries</b>Grouped by month. Dark for late at night, light for the morning.</figcaption>
+  </figure>
+</div>
+
+<h2>What Claude changes, and what it doesn't</h2>
+<p>The hard part was getting a cleanup that does not rewrite me. A made-up example:</p>
+<div class="compare">
+  <div class="raw">
+    <h3>What I said</h3>
+    <p><s>Okay so, um,</s> I want to think out loud about the spring retreat. I keep going back and forth<s>, back and forth</s> on whether we go back to the lake or<s>, like,</s> try somewhere closer.</p>
+    <p><s>So</s> some things I know. The students want to be outside. Parents want it to cost less than last year. And the leaders need a real break, not just a different place to work.</p>
+    <p>Lord, give me wisdom here. Help me care more about the students meeting you than about finding the perfect place. Amen.</p>
+  </div>
+  <div class="clean">
+    <h3>What goes in my journal</h3>
+    <p>I want to think out loud about the spring retreat. I keep going back and forth on whether we go back to the lake or try somewhere closer.</p>
+    <p class="h">Some things I know</p>
+    <ul><li>The students want to be outside.</li><li>Parents want it to cost less than last year.</li><li>The leaders need a real break, not just a different place to work.</li></ul>
+    <p><em>Lord, give me wisdom here. Help me care more about the students meeting you than about finding the perfect place. Amen.</em></p>
+  </div>
+</div>
+<ul class="rules">
+  <li>Keeps my words, my order and "I".</li>
+  <li>Takes out filler, false starts and repeats.</li>
+  <li>Headings and bullets only when I am sorting something out.</li>
+  <li>When I start praying, that part gets its own paragraph in italics.</li>
+  <li>A word list I can edit, for names and places the mic gets wrong.</li>
+  <li class="no">Never adds ideas, feelings, advice, prayers or Bible verses I did not say.</li>
+</ul>
+
+<h2>Small things that make me trust it</h2>
+<p>If I am going to talk for 20 minutes, I need to know nothing is getting lost.</p>
+<div class="steps">
+  <div class="step"><h3>It says it is listening</h3><p>"Last words 2s ago" while I talk. A red warning if the mic stops, and an amber one if no new words come in for 20 seconds.</p></div>
+  <div class="step"><h3>Nothing is lost</h3><p>My words save on the phone as I talk. If saving fails, they are still there to try again.</p></div>
+  <div class="step"><h3>Pick up where I left off</h3><p>"Continue this entry" adds more to the same entry, and to the same spot in the Google Doc.</p></div>
+  <div class="step"><h3>Works on iPhone</h3><p>Where the live mic is not allowed, it switches to the mic on the phone's keyboard instead.</p></div>
+</div>
+
+<div class="hint"><span><b>Why only I can use it.</b> It lives inside my own Claude account as a small app (Claude calls it an artifact). That is how it gets Claude, the mic and my Google Drive with no extra setup and no paid key. It also means my journal stays mine: entries are kept only in my Claude account and my own Google Docs.</span></div>
+
+<footer>
+  Built with Claude in December 2026. <a href="../">Back to all my projects</a>
+</footer>
+
+</div>
+</body>
+</html>
