@@ -21,6 +21,10 @@
    none   for a project with nothing to open: a short line saying why.
 */
 window.HUB_LINKS = {
+  'tool-health': {
+    demo: 'toolhealth/',
+    links: [{ label: 'Open the status page', note: 'private', url: 'https://github.com/markmichal/tool-health' }]
+  },
   'voice-journal': {
     demo: 'voicejournal/',
     links: [{ label: 'Open the app', note: 'private', url: 'https://claude.ai/artifact/T66mytwpho4UYqDviiwgTx' }]

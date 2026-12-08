@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool Health: what it is</title>
+<meta name="description" content="A robot that checks all my sites and apps every hour. When something breaks, Claude finds out first, fixes what it safely can, and tells me what happened.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../showcase.css">
+<style>
+.board { background: #141210; color: #EDEAE5; border-radius: 16px; padding: 22px 24px; margin-top: 26px; box-shadow: 0 18px 40px rgba(20,18,16,.18); }
+.board-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.board-top h3 { font: 800 20px var(--display); margin: 0; color: #fff; }
+.board-top .when { font-size: 13px; color: #A49D94; }
+.big-ok { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: 700 15px var(--display); color: #7BE0A6; }
+.rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 26px; margin-top: 16px; padding: 0; list-style: none; }
+.rows li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid #2A2622; font-size: 14px; }
+.rows li span:last-child { margin-left: auto; color: #A49D94; font-size: 13px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #39C27A; box-shadow: 0 0 0 4px rgba(57,194,122,.16); flex: none; }
+.tier { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #F08220; margin: 18px 0 2px; }
+
+.issue { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 18px; }
+.issue-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.issue-head b { font: 700 16px var(--display); }
+.label { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; }
+.label.down { background: var(--warn-bg); color: var(--warn); }
+.label.closed { background: #EFE7FA; color: #6A3DB0; }
+.issue-body { padding: 14px 18px; font-size: 14px; }
+.issue-body p { margin: 0 0 10px; }
+.note { border-left: 3px solid var(--orange); padding: 2px 0 2px 12px; margin-top: 12px; color: var(--muted); }
+.note b { color: var(--fg); }
+
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 22px; margin: 18px 0 0; padding: 0; list-style: none; }
+.rules li { padding-left: 26px; position: relative; font-size: 15px; }
+.rules li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
+.rules li.ask::before { background: var(--orange); }
+</style>
+</head>
+<body>
+
+<div class="sample-bar"><div>
+  <b>This one runs behind the scenes.</b>
+  <span>The real robot lives in a private GitHub repo. The status board below is a snapshot from 8 December 2026, and the alert further down is a made-up example.</span>
+</div></div>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Tool Health</p>
+  <h1>I build the tools. <span>Claude keeps them running.</span></h1>
+  <p class="lede">A robot checks every site and app I've made, every hour. If something breaks, Claude finds out before anyone else does, fixes what it safely can, and tells me what happened.</p>
+</header>
+
+<div class="board" id="board">
+  <div class="board-top">
+    <h3>Tool health</h3>
+    <span class="when">Checked 8 Dec 2026, 9:58 AM. Next check in 1 hour.</span>
+  </div>
+  <div class="big-ok"><span class="dot"></span> All 15 tools working</div>
+  <p class="tier">People rely on these: checked hardest, fixed first</p>
+  <ul class="rows">
+    <li><span class="dot"></span>Daily (workout app)<span>front door + demo</span></li>
+    <li><span class="dot"></span>Director Mode<span>site + setup page</span></li>
+    <li><span class="dot"></span>Ministry Product Framework<span>site + Ask Bright</span></li>
+    <li><span class="dot"></span>Thrive Instagram<span>public page</span></li>
+    <li><span class="dot"></span>Design Templates<span>site</span></li>
+    <li><span class="dot"></span>Claude Projects Hub<span>site + database</span></li>
+    <li><span class="dot"></span>Flashcards<span>app on a phone</span></li>
+    <li><span class="dot"></span>Cru High School Legacy<span>site + Google Sheet</span></li>
+    <li><span class="dot"></span>Cru Innovation AI Hub<span>site</span></li>
+  </ul>
+  <p class="tier">Lighter daily check</p>
+  <ul class="rows">
+    <li><span class="dot"></span>crutastic.com<span>site</span></li>
+    <li><span class="dot"></span>Sound Machine<span>app</span></li>
+    <li><span class="dot"></span>Soundboard<span>app</span></li>
+    <li><span class="dot"></span>Caption Cleanup<span>app</span></li>
+    <li><span class="dot"></span>LaunchWeek<span>site</span></li>
+    <li><span class="dot"></span>GTTC revamp<span>site</span></li>
+  </ul>
+</div>
+
+<div class="ba">
+  <div class="before">
+    <h3>The problem</h3>
+    <p>I love making tools with Claude. I don't love being the person who keeps them running.</p>
+    <p>One morning my Daily app opened to a white screen and then asked me to sign in again. Nothing was really broken, but it made me realize: if one of my tools broke, I'd find out when someone complained. For tools other people use, that's embarrassing.</p>
+  </div>
+  <div class="after">
+    <h3>What I made</h3>
+    <p>A robot that checks every tool, every hour, the way a person would. Is the page there? Is it the real page and not an error? Does it open on a phone without a white screen? Does the database answer?</p>
+    <p>Three times a day, Claude reads the results and fixes what's broken. Most days I hear nothing at all.</p>
+  </div>
+</div>
+
+<h2>How it works</h2>
+<p>Four parts, and none of them need me unless something goes wrong.</p>
+<div class="steps">
+  <div class="step"><span class="step-n">1</span><h3>One list of every tool</h3><p>Where it lives, who uses it, what "working" means, and what it depends on (a Google Sheet, a database, a sign-in).</p></div>
+  <div class="step"><span class="step-n">2</span><h3>The robot checks hourly</h3><p>Every hour it visits each tool. Every 4 hours it opens the main ones in a phone-sized browser and looks for white screens and code errors.</p></div>
+  <div class="step"><span class="step-n">3</span><h3>Twice before it worries</h3><p>A tool has to fail two checks in a row before anyone hears about it, so a blip doesn't send a false alarm.</p></div>
+  <div class="step"><span class="step-n">4</span><h3>Claude fixes it</h3><p>Three times a day Claude reads the results, finds the cause, makes the fix, checks that it worked, and sends me a short note.</p></div>
+</div>
+
+<h2>What an alert looks like</h2>
+<p>A made-up example. When a tool is down, an alert opens, and I get an email and a phone ping. When it works again, it closes itself.</p>
+<div class="issue">
+  <div class="issue-head"><span class="label down">down</span><b>Flashcards is not working</b><span class="label closed">fixed</span></div>
+  <div class="issue-body">
+    <p><b>App opens on a phone:</b> White screen. The page opened but nothing showed up. Failing since 6:17 AM.</p>
+    <div class="note"><b>Claude, 7:51 AM:</b> A change last night pointed the app at a file that didn't exist, so the page loaded with nothing in it. I put the last version that worked back up, and the 8:17 check passed. Nothing for you to do.</div>
+  </div>
+</div>
+
+<h2>What Claude may fix on its own</h2>
+<p>I picked the middle road: small fixes happen without me, and anything bigger waits for a yes.</p>
+<ul class="rules">
+  <li>Small, clear fixes, like a broken link or a wrong setting.</li>
+  <li>Putting back the last version that worked when a change breaks something.</li>
+  <li>Waking up a database that fell asleep.</li>
+  <li class="ask">New features or design changes: asks me first.</li>
+  <li class="ask">Anything that touches people's data or costs money: asks me first.</li>
+  <li class="ask">Steps that need my own login: tells me exactly what to tap.</li>
+</ul>
+
+<h2>Things that break quietly</h2>
+<p>Most problems aren't bugs. They're things that run out or fall asleep, so the robot watches those too.</p>
+<div class="steps">
+  <div class="step"><h3>Sign-ins that time out</h3><p>What happened with Daily. The fix is a setting, not code.</p></div>
+  <div class="step"><h3>Sleeping databases</h3><p>Free databases nap after a week with no visitors. The hourly check keeps them awake.</p></div>
+  <div class="step"><h3>Google scripts</h3><p>The scripts behind my Google Sheet sites sometimes need me to approve them again.</p></div>
+  <div class="step"><h3>Security certificates</h3><p>A heads-up two weeks before one runs out, so a site never shows a scary warning page.</p></div>
+</div>
+
+<div class="hint"><span><b>What it costs.</b> Nothing extra. The robot runs on GitHub's free allowance, about half of it, and the Claude reviews use the Claude plan I already have. Quiet days take seconds.</span></div>
+
+<footer>
+  Built with Claude in December 2026. <a href="../">Back to all my projects</a>
+</footer>
+
+</div>
+</body>
+</html>

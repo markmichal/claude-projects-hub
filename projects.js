@@ -23,6 +23,20 @@
 window.HUB_PROJECTS = {
   main: [
     {
+      id: 'tool-health',
+      title: 'Tool Health',
+      created: '2026-12-08',
+      what: 'A robot that checks all my sites and apps every hour. If something breaks, Claude finds out first, fixes what it safely can, and sends me a short note about what happened.',
+      why: 'I love building tools, but I do not want to maintain them. When my Daily app asked me to sign in again out of nowhere, I realized I would only hear about problems when someone complained. Now I hear about them first, or not at all.',
+      learned: '',
+      status: 'In use',
+      statusVariant: 'information',
+      url: 'toolhealth/',
+      device: 'laptop',
+      accent: 'var(--cs-color-green)',
+      shot: 'tool-health.jpg'
+    },
+    {
       id: 'voice-journal',
       title: 'Voice Journal',
       created: '2026-12-04',
