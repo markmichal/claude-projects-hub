@@ -28,19 +28,31 @@
   var SPECIES = [
     { id: 'cardinal', body: '#b5342a', wing: '#8f271f', belly: '#cf5a4a',
       beak: '#efa72c', face: '#2b2320', eye: '#1b1412', crest: true,
-      calls: ['cheer cheer', 'birdy birdy birdy', 'chip!'] },
+      calls: ['cheer cheer', 'birdy birdy birdy', 'chip!'],
+      spooks: ['chip chip CHIP!'] },
     { id: 'jay', body: '#4a7fb5', wing: '#35618f', belly: '#eaf0f6',
       beak: '#2b2b2b', face: null, eye: '#14181c', crest: true,
-      calls: ['jay! jay!', 'caw', 'thief! thief!'] },
+      calls: ['jay! jay!', 'caw', 'thief! thief!'],
+      spooks: ['THIEF!'] },
     { id: 'robin', body: '#6e6356', wing: '#564d43', belly: '#c4603a',
       beak: '#e0bf4c', face: null, eye: '#171310', crest: false,
-      calls: ['cheerily', 'cheer-up', 'tut tut tut'] },
+      calls: ['cheerily', 'cheer-up', 'tut tut tut'],
+      spooks: ['tut TUT TUT!'] },
     { id: 'goldfinch', body: '#e0bd34', wing: '#2c2a26', belly: '#efdd8c',
       beak: '#df8457', face: null, eye: '#171310', crest: false,
-      calls: ['per-chik-o-ree', 'tweet tweet', 'po-ta-to-chip'] },
+      calls: ['per-chik-o-ree', 'tweet tweet', 'po-ta-to-chip'],
+      spooks: ['po-TA-to-CHIP!'] },
     { id: 'sparrow', body: '#8b7560', wing: '#6a5949', belly: '#d7ccbc',
       beak: '#4a4038', face: null, eye: '#171310', crest: false,
-      calls: ['chirp chirp', 'cheep!', 'chirrup'] }
+      calls: ['chirp chirp', 'cheep!', 'chirrup'],
+      spooks: ['CHEEP!'] }
+  ];
+
+  // What a startled bird shouts. Mark's list, and every bird can use any of
+  // it. The last one is Tweety's line, spelled the way Tweety says it.
+  var SPOOKED = [
+    'SQUAWK!', 'HEY!', 'stop it!', 'dude.', 'not cool.',
+    'I tawt I taw a puddy tat!'
   ];
 
   var W = 210, H = 164;          // the drawing's own grid
@@ -162,8 +174,9 @@
 
   // A little shower of holiday things (snow, hearts, confetti) around a bird
   // that just landed. Each piece is a tiny drawing that drifts and fades.
-  function shower(el, kind) {
-    var count = 9;
+  function shower(el, kind, opts) {
+    var count = (opts && opts.count) || 9;
+    var quick = !!(opts && opts.quick);
     for (var i = 0; i < count; i++) {
       var b = document.createElement('div');
       b.className = 'bird-bit';
@@ -176,6 +189,11 @@
       } else if (kind.move === 'burst') {  // pops out every which way
         var a = rand(-Math.PI, 0), r = rand(40, 80);
         sx = 0; sy = -10; ex = Math.cos(a) * r; ey = Math.sin(a) * r - 10;
+      } else if (kind.move === 'puff') {   // out in every direction, then down
+        var pa = rand(-Math.PI, Math.PI), pr = rand(30, 92);
+        sx = rand(-6, 6); sy = rand(-6, 6);
+        ex = Math.cos(pa) * pr;
+        ey = Math.sin(pa) * pr * 0.6 + rand(24, 68);
       } else {                              // floats up
         sx = rand(-20, 20); sy = -6;
         ex = sx + rand(-30, 30); ey = rand(-90, -55);
@@ -185,11 +203,60 @@
       b.style.setProperty('--ex', Math.round(ex) + 'px');
       b.style.setProperty('--ey', Math.round(ey) + 'px');
       b.style.setProperty('--er', Math.round(rand(-160, 160)) + 'deg');
-      b.style.animationDuration = Math.round(rand(1800, 2800)) + 'ms';
-      b.style.animationDelay = Math.round(i * rand(60, 140)) + 'ms';
+      b.style.animationDuration = Math.round(quick ? rand(950, 1600) : rand(1800, 2800)) + 'ms';
+      b.style.animationDelay = Math.round(i * (quick ? rand(0, 45) : rand(60, 140))) + 'ms';
       b.innerHTML = kind.art();
       el.appendChild(b);
     }
+  }
+
+  // A few feathers in the bird's own colours, knocked loose when it bolts.
+  function feathers(sp) {
+    return {
+      size: [9, 18],
+      move: 'puff',
+      art: function () {
+        var c = pick([sp.body, sp.wing, sp.belly]);
+        return '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">' +
+          '<path d="M12 1 C 18.5 6, 20 14, 12 23 C 4 14, 5.5 6, 12 1 Z" fill="' + c +
+            '" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>' +
+          '<path d="M12 3.5 L 12 21" stroke="rgba(0,0,0,.28)" stroke-width="1.3"/>' +
+        '</svg>';
+      }
+    };
+  }
+
+  // Clicking a bird startles it: it shouts, sheds a few feathers and bolts.
+  // Everything already queued for it is cancelled, so a bird cannot be caught
+  // half way through saying something it no longer has time to say.
+  function spook(bird, ev) {
+    if (bird.spooked) return;
+    bird.spooked = true;
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    bird.timers.forEach(clearTimeout);
+    bird.timers = [];
+
+    var el = bird.el;
+    var call = el.querySelector('.bird-call');
+    if (call) {
+      call.textContent = pick(SPOOKED.concat(bird.sp.spooks));
+      call.hidden = false;
+      call.classList.add('show', 'is-startled');
+    }
+
+    shower(el, feathers(bird.sp), { count: 16, quick: true });
+    // A dressed up bird scatters a little of its holiday with the feathers.
+    if (bird.bits) shower(el, bird.bits, { count: 5, quick: true });
+
+    // Straight up and away, whichever side it came from.
+    var away = (Math.random() < 0.5 ? -1 : 1) * rand(170, 320);
+    el.style.setProperty('--sxo', Math.round(away) + 'px');
+    el.style.setProperty('--syo', Math.round(rand(-300, -200)) + 'px');
+    el.style.setProperty('--sro', Math.round(rand(-40, 40)) + 'deg');
+
+    el.classList.remove('is-perched', 'is-leaving');
+    el.classList.add('is-spooked', 'is-flying');
+    bird.timers.push(setTimeout(function () { remove(bird); }, 900));
   }
 
   function remove(bird) {
@@ -233,8 +300,10 @@
 
     spot.holder.appendChild(el);
 
-    var bird = { el: el, timers: [] };
+    var bird = { el: el, timers: [], sp: sp, bits: dress && dress.bits };
     living.push(bird);
+
+    el.addEventListener('click', function (ev) { spook(bird, ev); });
 
     var flight = 1500;
     bird.timers.push(setTimeout(function () {
