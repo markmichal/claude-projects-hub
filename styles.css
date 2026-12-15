@@ -950,6 +950,16 @@ h1, h2, h3 {
 .bird-call.show { opacity: 1; transform: translateY(0) scale(1); }
 .bird-call[hidden] { display: none; }
 
+/* Where a burst of feathers is anchored. A point, parked at the spot the
+   bird was standing, sitting in the card rather than in the bird, so the
+   bird can bolt out from under its own feathers. */
+.bird-burst {
+  position: absolute;
+  width: 0; height: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
 /* Holiday bits that pop out when a dressed-up bird lands
    (see bird-holidays.js). They start at the bird's middle and drift. */
 .bird-bit {
@@ -961,8 +971,8 @@ h1, h2, h3 {
 }
 @keyframes bird-bit {
   0%   { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0.4) rotate(0deg); }
-  15%  { opacity: 1; }
-  70%  { opacity: 1; }
+  8%   { opacity: 1; }
+  80%  { opacity: 1; }
   100% { opacity: 0; transform: translate(var(--ex), var(--ey)) scale(1) rotate(var(--er)); }
 }
 

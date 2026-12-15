@@ -182,6 +182,7 @@
       b.className = 'bird-bit';
       var size = Math.round(rand(kind.size[0], kind.size[1]));
       b.style.width = b.style.height = size + 'px';
+      b.style.margin = (-size / 2) + 'px 0 0 ' + (-size / 2) + 'px';
       var sx, sy, ex, ey;
       if (kind.move === 'fall') {          // drifts down from above
         sx = rand(-50, 50); sy = rand(-90, -40);
@@ -189,11 +190,11 @@
       } else if (kind.move === 'burst') {  // pops out every which way
         var a = rand(-Math.PI, 0), r = rand(40, 80);
         sx = 0; sy = -10; ex = Math.cos(a) * r; ey = Math.sin(a) * r - 10;
-      } else if (kind.move === 'puff') {   // out in every direction, then down
-        var pa = rand(-Math.PI, Math.PI), pr = rand(30, 92);
-        sx = rand(-6, 6); sy = rand(-6, 6);
+      } else if (kind.move === 'puff') {   // blown out hard, then drifts down
+        var pa = rand(-Math.PI, Math.PI), pr = rand(70, 260);
+        sx = rand(-8, 8); sy = rand(-8, 8);
         ex = Math.cos(pa) * pr;
-        ey = Math.sin(pa) * pr * 0.6 + rand(24, 68);
+        ey = Math.sin(pa) * pr * 0.55 + rand(60, 170);
       } else {                              // floats up
         sx = rand(-20, 20); sy = -6;
         ex = sx + rand(-30, 30); ey = rand(-90, -55);
@@ -203,7 +204,7 @@
       b.style.setProperty('--ex', Math.round(ex) + 'px');
       b.style.setProperty('--ey', Math.round(ey) + 'px');
       b.style.setProperty('--er', Math.round(rand(-160, 160)) + 'deg');
-      b.style.animationDuration = Math.round(quick ? rand(950, 1600) : rand(1800, 2800)) + 'ms';
+      b.style.animationDuration = Math.round(quick ? rand(1500, 2600) : rand(1800, 2800)) + 'ms';
       b.style.animationDelay = Math.round(i * (quick ? rand(0, 45) : rand(60, 140))) + 'ms';
       b.innerHTML = kind.art();
       el.appendChild(b);
@@ -213,7 +214,7 @@
   // A few feathers in the bird's own colours, knocked loose when it bolts.
   function feathers(sp) {
     return {
-      size: [9, 18],
+      size: [17, 40],
       move: 'puff',
       art: function () {
         var c = pick([sp.body, sp.wing, sp.belly]);
@@ -244,12 +245,12 @@
       call.classList.add('show', 'is-startled');
     }
 
-    shower(el, feathers(bird.sp), { count: 16, quick: true });
+    burstAt(bird, feathers(bird.sp), { count: 30, quick: true });
     // A dressed up bird scatters a little of its holiday with the feathers.
-    if (bird.bits) shower(el, bird.bits, { count: 5, quick: true });
+    if (bird.bits) burstAt(bird, bird.bits, { count: 8, quick: true });
 
-    // Straight up and away, whichever side it came from.
-    var away = (Math.random() < 0.5 ? -1 : 1) * rand(170, 320);
+    // Up and away, but only ever the way it is already facing.
+    var away = (bird.faceRight ? 1 : -1) * rand(190, 340);
     el.style.setProperty('--sxo', Math.round(away) + 'px');
     el.style.setProperty('--syo', Math.round(rand(-300, -200)) + 'px');
     el.style.setProperty('--sro', Math.round(rand(-40, 40)) + 'deg');
@@ -257,6 +258,21 @@
     el.classList.remove('is-perched', 'is-leaving');
     el.classList.add('is-spooked', 'is-flying');
     bird.timers.push(setTimeout(function () { remove(bird); }, 900));
+  }
+
+  // A burst left behind at the bird's own spot, inside the card rather than
+  // inside the bird, so the bird can fly away out from under it.
+  function burstAt(bird, kind, opts) {
+    var el = bird.el;
+    var mark = document.createElement('div');
+    mark.className = 'bird-burst';
+    mark.style.left = (parseFloat(el.style.left) + BIRD_W / 2) + 'px';
+    mark.style.top = (parseFloat(el.style.top) + BIRD_H / 2) + 'px';
+    el.parentNode.appendChild(mark);
+    shower(mark, kind, opts);
+    setTimeout(function () {
+      if (mark.parentNode) mark.parentNode.removeChild(mark);
+    }, 3200);
   }
 
   function remove(bird) {
@@ -300,7 +316,8 @@
 
     spot.holder.appendChild(el);
 
-    var bird = { el: el, timers: [], sp: sp, bits: dress && dress.bits };
+    var bird = { el: el, timers: [], sp: sp, bits: dress && dress.bits,
+                 faceRight: fromLeft };
     living.push(bird);
 
     el.addEventListener('click', function (ev) { spook(bird, ev); });
