@@ -298,22 +298,11 @@
            ' aria-label="Open ' + esc(p.title) + ' at ' + esc(shownUrl(url)) + '"></a>';
   }
 
-  // Projects that belong together (the same `group` in projects.js, like
-  // The Studio) sit side by side in one full-width row under a small label.
+  // `group` only keeps projects next to each other in the order. They are
+  // drawn as ordinary cards, same size as every other one, flowing in the
+  // same grid, so they wrap when the window is narrow like anything else.
   function mainGridHtml(list) {
-    var out = [], i = 0;
-    while (i < list.length) {
-      var g = list[i].group, j = i + 1;
-      while (g && j < list.length && list[j].group === g) j++;
-      if (j - i > 1) {
-        out.push('<div class="pair"><div class="pair-label">' + esc(g) + '</div>' +
-          '<div class="pair-cards">' + list.slice(i, j).map(mainCard).join('') + '</div></div>');
-      } else {
-        out.push(mainCard(list[i]));
-      }
-      i = j;
-    }
-    return out.join('');
+    return list.map(mainCard).join('');
   }
 
   function mainCard(p) {
@@ -703,7 +692,7 @@
       })
       .map(function (x) { return x.p; })
       .reduce(function (acc, p, _, all) {
-        // Keep a group together, placed where its newest member falls.
+        // Keep a group next to each other, placed where its newest member falls.
         if (acc.indexOf(p) !== -1) return acc;
         if (!p.group) { acc.push(p); return acc; }
         all.forEach(function (q) { if (q.group === p.group) acc.push(q); });

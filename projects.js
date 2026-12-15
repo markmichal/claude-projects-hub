@@ -19,8 +19,9 @@
    accent   the Cru color behind the frame.
    shot     file in screenshots/, or "" for an empty frame.
    learned  what Mark took away from building it. His words.
-   group    optional. Projects with the same group sit side by side in one
-            row under a small label with that name (like The Studio).
+   group    optional. Projects with the same group stay next to each other in
+            the order, placed where the newest of them falls. They are drawn
+            as ordinary cards: no label, no box, no special size.
 */
 window.HUB_PROJECTS = {
   main: [
@@ -30,7 +31,7 @@ window.HUB_PROJECTS = {
       title: 'Art Director',
       created: '2026-12-12',
       what: 'A free picture editor for Mac that I make cards, posts and flyers in with Claude. Claude makes the first draft, and I make the small changes by hand: drag, resize, retype, swap a photo. Claude designs. You tweak.',
-      why: 'Claude made me a pretty good flyer, but I could not get the small changes just right. Doing it all by hand in Canva would have taken hours. Art Director is the best of both: Claude makes the design and keeps adjusting it, I fine-tune by hand in the same app, and I can click any part and ask Claude to change just that. It opens as its own Mac app and is part of The Studio with Director.',
+      why: 'Claude made me a pretty good flyer, but I could not get the small changes just right. Doing it all by hand in Canva would have taken hours. Art Director is the best of both: Claude makes the design and keeps adjusting it, I fine-tune by hand in the same app, and I can click any part and ask Claude to change just that. It opens as its own Mac app, next to Director.',
       learned: '',
       status: 'Live',
       statusVariant: 'success',
@@ -73,7 +74,7 @@ window.HUB_PROJECTS = {
       title: 'Director',
       created: '2026-12-04',
       what: 'A free video editor for Mac that I make videos in with Claude. I bring the photos and clips and say what I want. Claude does about 95% of the editing, and I add the finishing touches. You direct. AI edits.',
-      why: 'For our family trip videos I had two choices. Ask Claude, which was fast but made the little things hard to fix. Or edit it all myself, which took hours. Director is the best of both: Claude does most of the work, I tweak by hand, and I can click any part and ask Claude to change just that. It opens as its own Mac app and is part of The Studio with Art Director.',
+      why: 'For our family trip videos I had two choices. Ask Claude, which was fast but made the little things hard to fix. Or edit it all myself, which took hours. Director is the best of both: Claude does most of the work, I tweak by hand, and I can click any part and ask Claude to change just that. It opens as its own Mac app, next to Art Director.',
       learned: '',
       status: 'Live',
       statusVariant: 'success',
