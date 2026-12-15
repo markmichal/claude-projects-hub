@@ -51,6 +51,7 @@
   var MAX_AT_ONCE = 3;
 
   var living = [];
+  var firstBird = true;
   var timer = null;
   var watching = false;
 
@@ -63,15 +64,18 @@
   // a full breast carried forward and low; the tail starting at the rump and
   // angling down about thirty degrees, roughly as long as the body; and short
   // legs, since a perched songbird stands low.
-  function art(sp) {
-    var crest = sp.crest
+  function art(sp, dress) {
+    var prop = dress ? dress.prop : null;
+    var crest = sp.crest && !(prop && prop.hat)
       ? '<path d="M138 40 C 142 14, 156 6, 168 12 C 158 20, 152 32, 150 46 Z" fill="' + sp.body + '"/>'
       : '';
     var face = sp.face
       ? '<path d="M170 58 C 180 62, 182 74, 176 84 C 166 82, 160 72, 162 62 Z" fill="' + sp.face + '"/>'
       : '';
     return '' +
-    '<svg class="bird-art" viewBox="0 0 ' + W + ' ' + H + '" width="' + BIRD_W + '" height="' + BIRD_H + '" aria-hidden="true">' +
+    '<svg class="bird-art" style="overflow:visible" viewBox="0 0 ' + W + ' ' + H + '" width="' + BIRD_W + '" height="' + BIRD_H + '" aria-hidden="true">' +
+
+      (prop && prop.back ? prop.back : '') +
 
       // Tail: a flat fan off the rump, angled down behind.
       '<path class="bird-tail" d="M80 104 C 60 110, 38 120, 14 133 L 23 150 C 47 139, 68 128, 84 117 Z" fill="' + sp.wing + '"/>' +
@@ -118,6 +122,9 @@
 
       '<circle cx="161" cy="62" r="4.6" fill="' + sp.eye + '"/>' +
       '<circle cx="162.6" cy="60.4" r="1.4" fill="#ffffff" opacity="0.9"/>' +
+
+      // Holiday hat or whatever it is carrying (see bird-holidays.js).
+      (prop && prop.front ? prop.front : '') +
     '</svg>';
   }
 
@@ -153,6 +160,38 @@
     return out;
   }
 
+  // A little shower of holiday things (snow, hearts, confetti) around a bird
+  // that just landed. Each piece is a tiny drawing that drifts and fades.
+  function shower(el, kind) {
+    var count = 9;
+    for (var i = 0; i < count; i++) {
+      var b = document.createElement('div');
+      b.className = 'bird-bit';
+      var size = Math.round(rand(kind.size[0], kind.size[1]));
+      b.style.width = b.style.height = size + 'px';
+      var sx, sy, ex, ey;
+      if (kind.move === 'fall') {          // drifts down from above
+        sx = rand(-50, 50); sy = rand(-90, -40);
+        ex = sx + rand(-20, 20); ey = sy + rand(70, 110);
+      } else if (kind.move === 'burst') {  // pops out every which way
+        var a = rand(-Math.PI, 0), r = rand(40, 80);
+        sx = 0; sy = -10; ex = Math.cos(a) * r; ey = Math.sin(a) * r - 10;
+      } else {                              // floats up
+        sx = rand(-20, 20); sy = -6;
+        ex = sx + rand(-30, 30); ey = rand(-90, -55);
+      }
+      b.style.setProperty('--sx', Math.round(sx) + 'px');
+      b.style.setProperty('--sy', Math.round(sy) + 'px');
+      b.style.setProperty('--ex', Math.round(ex) + 'px');
+      b.style.setProperty('--ey', Math.round(ey) + 'px');
+      b.style.setProperty('--er', Math.round(rand(-160, 160)) + 'deg');
+      b.style.animationDuration = Math.round(rand(1800, 2800)) + 'ms';
+      b.style.animationDelay = Math.round(i * rand(60, 140)) + 'ms';
+      b.innerHTML = kind.art();
+      el.appendChild(b);
+    }
+  }
+
   function remove(bird) {
     var at = living.indexOf(bird);
     if (at !== -1) living.splice(at, 1);
@@ -165,6 +204,8 @@
     if (!spots.length) return;
     var spot = pick(spots);
     var sp = pick(SPECIES);
+    var dress = window.BirdHolidays ? window.BirdHolidays.dress(firstBird) : null;
+    firstBird = false;
 
     // Where on that roof, and which way the bird faces.
     var fromLeft = Math.random() < 0.5;
@@ -187,8 +228,8 @@
     el.style.setProperty('--fr', (fromLeft ? -1 : 1) * rand(6, 14) + 'deg');
 
     el.innerHTML =
-      '<div class="bird-body"' + (fromLeft ? '' : ' data-facing="left"') + '>' + art(sp) + '</div>' +
-      '<div class="bird-call" hidden>' + pick(sp.calls) + '</div>';
+      '<div class="bird-body"' + (fromLeft ? '' : ' data-facing="left"') + '>' + art(sp, dress) + '</div>' +
+      '<div class="bird-call" hidden>' + (dress ? dress.call : pick(sp.calls)) + '</div>';
 
     spot.holder.appendChild(el);
 
@@ -199,6 +240,7 @@
     bird.timers.push(setTimeout(function () {
       el.classList.remove('is-flying');
       el.classList.add('is-perched');
+      if (dress && dress.bits) shower(el, dress.bits);
     }, flight));
 
     // A beat after landing, it says something.

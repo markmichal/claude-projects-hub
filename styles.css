@@ -950,6 +950,22 @@ h1, h2, h3 {
 .bird-call.show { opacity: 1; transform: translateY(0) scale(1); }
 .bird-call[hidden] { display: none; }
 
+/* Holiday bits that pop out when a dressed-up bird lands
+   (see bird-holidays.js). They start at the bird's middle and drift. */
+.bird-bit {
+  position: absolute;
+  left: 50%; top: 50%;
+  margin: -6px 0 0 -6px;
+  opacity: 0;
+  animation: bird-bit 2200ms ease-out both;
+}
+@keyframes bird-bit {
+  0%   { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0.4) rotate(0deg); }
+  15%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--ex), var(--ey)) scale(1) rotate(var(--er)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bird { display: none; }
 }
