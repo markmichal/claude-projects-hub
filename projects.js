@@ -19,11 +19,14 @@
    accent   the Cru color behind the frame.
    shot     file in screenshots/, or "" for an empty frame.
    learned  what Mark took away from building it. His words.
+   group    optional. Projects with the same group sit side by side in one
+            row under a small label with that name (like The Studio).
 */
 window.HUB_PROJECTS = {
   main: [
     {
       id: 'art-director',
+      group: 'The Studio',
       title: 'Art Director',
       created: '2026-12-12',
       what: 'A free picture editor for Mac that I make cards, posts and flyers in with Claude. Claude makes the first draft, and I make the small changes by hand: drag, resize, retype, swap a photo. Claude designs. You tweak.',
@@ -66,6 +69,7 @@ window.HUB_PROJECTS = {
     },
     {
       id: 'director-mode',
+      group: 'The Studio',
       title: 'Director',
       created: '2026-12-04',
       what: 'A free video editor for Mac that I make videos in with Claude. I bring the photos and clips and say what I want. Claude does about 95% of the editing, and I add the finishing touches. You direct. AI edits.',
@@ -73,7 +77,7 @@ window.HUB_PROJECTS = {
       learned: '',
       status: 'Live',
       statusVariant: 'success',
-      url: 'https://directormode.wonkyforge.com',
+      url: 'https://director.wonkyforge.com',
       device: 'laptop',
       accent: 'var(--cs-color-navy)',
       shot: 'director-mode.jpg'

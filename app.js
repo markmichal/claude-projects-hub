@@ -298,6 +298,24 @@
            ' aria-label="Open ' + esc(p.title) + ' at ' + esc(shownUrl(url)) + '"></a>';
   }
 
+  // Projects that belong together (the same `group` in projects.js, like
+  // The Studio) sit side by side in one full-width row under a small label.
+  function mainGridHtml(list) {
+    var out = [], i = 0;
+    while (i < list.length) {
+      var g = list[i].group, j = i + 1;
+      while (g && j < list.length && list[j].group === g) j++;
+      if (j - i > 1) {
+        out.push('<div class="pair"><div class="pair-label">' + esc(g) + '</div>' +
+          '<div class="pair-cards">' + list.slice(i, j).map(mainCard).join('') + '</div></div>');
+      } else {
+        out.push(mainCard(list[i]));
+      }
+      i = j;
+    }
+    return out.join('');
+  }
+
   function mainCard(p) {
     var linkable = !state.editing && !!wholeCardUrl(p);
     return '<div class="card-wrap' + (linkable ? ' is-link' : '') + revealClass(p.id) +
@@ -426,7 +444,7 @@
 
     var tools = TOOLS.filter(function (t) { return toolMatches(t, q); });
 
-    $('main-grid').innerHTML = main.map(mainCard).join('');
+    $('main-grid').innerHTML = mainGridHtml(main);
     $('small-rows').innerHTML = small.map(smallRow).join('');
     $('tools-grid').innerHTML = tools.map(toolCard).join('');
 
@@ -683,7 +701,14 @@
         if (da === db) return a.i - b.i;
         return da < db ? 1 : -1;
       })
-      .map(function (x) { return x.p; });
+      .map(function (x) { return x.p; })
+      .reduce(function (acc, p, _, all) {
+        // Keep a group together, placed where its newest member falls.
+        if (acc.indexOf(p) !== -1) return acc;
+        if (!p.group) { acc.push(p); return acc; }
+        all.forEach(function (q) { if (q.group === p.group) acc.push(q); });
+        return acc;
+      }, []);
   }
 
   // Once editing starts, write the whole list so the database holds every

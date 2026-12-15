@@ -1029,3 +1029,9 @@ h1, h2, h3 {
   .ribbon-track { animation: none; }
   .ribbon { overflow-x: auto; }
 }
+
+/* A group of projects that belong together (like The Studio): one full-width
+   row, the cards side by side, a small label on top. Stacks on a phone. */
+.pair { grid-column: 1 / -1; border: 2px dashed var(--cs-color-border, #d9d6cf); border-radius: 14px; padding: 14px 18px 20px; }
+.pair-label { font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--cs-color-text-quiet); margin: 0 0 12px 4px; }
+.pair-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; }
