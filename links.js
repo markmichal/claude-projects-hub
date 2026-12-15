@@ -29,6 +29,12 @@ window.HUB_LINKS = {
     demo: 'voicejournal/',
     links: [{ label: 'Open the app', note: 'private', url: 'https://claude.ai/artifact/T66mytwpho4UYqDviiwgTx' }]
   },
+  'art-director': {
+    links: [
+      { label: 'Open the site', url: 'https://artdirector.wonkyforge.com' },
+      { label: 'See the code on GitHub', url: 'https://github.com/WonkyForge/art-director' }
+    ]
+  },
   'director-mode': {
     links: [
       { label: 'Open the site', url: 'https://directormode.wonkyforge.com' },

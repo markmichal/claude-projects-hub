@@ -23,6 +23,20 @@
 window.HUB_PROJECTS = {
   main: [
     {
+      id: 'art-director',
+      title: 'Art Director',
+      created: '2026-12-12',
+      what: 'A free picture editor for Mac that I make cards, posts and flyers in with Claude. Claude makes the first draft, and I make the small changes by hand: drag, resize, retype, swap a photo. Claude designs. You tweak.',
+      why: 'Telling Claude "move it a little to the left" over and over was slow. So I built the same idea as Director, but for pictures. It opens as its own Mac app, anyone with Claude can set it up from one message, and it is part of The Studio with Director.',
+      learned: '',
+      status: 'Live',
+      statusVariant: 'success',
+      url: 'https://artdirector.wonkyforge.com',
+      device: 'laptop',
+      accent: 'var(--cs-color-orange)',
+      shot: 'art-director.jpg'
+    },
+    {
       id: 'tool-health',
       title: 'Tool Health',
       created: '2026-12-08',
@@ -52,10 +66,10 @@ window.HUB_PROJECTS = {
     },
     {
       id: 'director-mode',
-      title: 'Director Mode',
+      title: 'Director',
       created: '2026-12-04',
       what: 'A free video editor for Mac that I make videos in with Claude. I bring the photos and clips and say what I want. Claude does about 95% of the editing, and I add the finishing touches. You direct. AI edits.',
-      why: 'It grew out of the editor I built for our family trip videos. Now anyone with Claude can set it up from one message and make beautiful videos together with their own Claude.',
+      why: 'It grew out of the editor I built for our family trip videos. Now anyone with Claude can set it up from one message and make beautiful videos together with their own Claude. It opens as its own Mac app, and it is part of The Studio with Art Director.',
       learned: '',
       status: 'Live',
       statusVariant: 'success',
