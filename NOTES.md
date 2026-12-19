@@ -259,3 +259,4 @@ Still true and worth keeping in mind:
   `Topic: [ ]`, `Audience: [ ]`, `Message: [ ]`, which is where the habit comes
   from, so strip those before using it.
 - No em dashes in any text. Plain, 6th grade wording.
+- 2026-12-19: This chat also ran a batch of 8 Parking Lot items with helpers (meeting follow-up skill, quick task runner, email skill, skills library check, design craft rounds, Director upgrades, Comment Card Reader test, AI Learning Report draft). None of that work lives in this repo; each project's own notes and its Parking Lot card say where it stands. Still not pushed here: the QR Code Maker card's "this past October" wording fix.
