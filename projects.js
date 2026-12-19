@@ -46,7 +46,7 @@ window.HUB_PROJECTS = {
       created: '2026-12-14',
       what: 'A QR code maker for Cru High School staff that counts scans. After I made it, I found out Cru already has a tool that is even better for this, called Beacon. I am going to use Beacon, and I\'d encourage you to use it too.',
       why: 'So Claude could make QR codes for me directly, other High School staff could make their own, and a scan would show a real Cru address people can trust.',
-      learned: 'AI tools are moving so quickly that other people are solving the same problems I\'m trying to solve. Cru built Beacon just two months ago. It would be good for us to have a way to communicate well about what tools we\'re making and what\'s available. I don\'t count the time I worked on this as a loss at all. I learned a lot, and I\'m continuing to grow in my ability to solve problems with AI.',
+      learned: 'AI tools are moving so quickly that other people are solving the same problems I\'m trying to solve. Cru built Beacon just this past October. It would be good for us to have a way to communicate well about what tools we\'re making and what\'s available. I don\'t count the time I worked on this as a loss at all. I learned a lot, and I\'m continuing to grow in my ability to solve problems with AI.',
       status: 'Demo',
       statusVariant: 'information',
       url: 'qrmaker/',
