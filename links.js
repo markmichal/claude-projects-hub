@@ -21,6 +21,12 @@
    none   for a project with nothing to open: a short line saying why.
 */
 window.HUB_LINKS = {
+  'qr-maker': {
+    links: [
+      { label: 'Use Beacon instead', url: 'https://beacon.cru.org' },
+      { label: 'See the code on GitHub', url: 'https://github.com/markmichal/qr-maker' }
+    ]
+  },
   'tool-health': {
     demo: 'toolhealth/',
     links: [{ label: 'Open the status page', note: 'private', url: 'https://github.com/markmichal/tool-health' }]

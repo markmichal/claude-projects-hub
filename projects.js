@@ -41,6 +41,20 @@ window.HUB_PROJECTS = {
       shot: 'art-director.jpg'
     },
     {
+      id: 'qr-maker',
+      title: 'QR Code Maker',
+      created: '2026-12-14',
+      what: 'A QR code maker for Cru High School staff that counts scans. As I was finishing this project, I found out Cru already has a tool that does this, called Beacon. I recommend people use Beacon instead.',
+      why: 'So Claude could make QR codes for me directly, other High School staff could make their own, and a scan would show a real Cru address people can trust.',
+      learned: '',
+      status: 'Stopped',
+      statusVariant: 'warning',
+      url: 'https://beacon.cru.org',
+      device: 'laptop',
+      accent: 'var(--cs-color-lemon-50)',
+      shot: 'qr-maker.jpg'
+    },
+    {
       id: 'tool-health',
       title: 'Tool Health',
       created: '2026-12-08',
