@@ -22,6 +22,7 @@
 */
 window.HUB_LINKS = {
   'qr-maker': {
+    demo: 'qrmaker/',
     links: [
       { label: 'Use Beacon instead', url: 'https://beacon.cru.org' },
       { label: 'See the code on GitHub', url: 'https://github.com/markmichal/qr-maker' }

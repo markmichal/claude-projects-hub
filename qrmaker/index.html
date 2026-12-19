@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR Maker: try the demo</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* The black bar every hub demo page has: says plainly what this page is. */
+#pretend.demo-bar { background: #141210; color: #fff; border: 0; padding: 10px 16px; font-size: 14px; text-align: center; line-height: 1.5; }
+#pretend.demo-bar b { font-weight: 600; }
+#pretend.demo-bar a { color: #ffd400; }
+</style>
+<script src="config.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="data.js"></script>
+<script>
+// Demo only: skip the "your feedback was fixed" pop-up so a first-time visitor sees the app itself.
+if (window.QRData) window.QRData.myFixed = async function () { return []; };
+</script>
+</head>
+<body>
+<div class="pretend demo-bar" id="pretend" hidden><b>This is a demo with made-up sample data.</b> Try anything: it stays in your browser, and codes made here will not work when scanned. For real QR codes, Cru staff should use <a href="https://beacon.cru.org">Beacon</a>. <a href="../">Back to Mark's projects</a></div>
+<div id="app"><p class="muted" style="text-align:center;padding:80px 0">Loading…</p></div>
+<script src="app.js"></script>
+</body>
+</html>
