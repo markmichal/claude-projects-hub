@@ -26,6 +26,20 @@
 window.HUB_PROJECTS = {
   main: [
     {
+      id: 'six-months-of-ai',
+      title: 'Six Months of Using AI',
+      created: '2026-12-19',
+      what: 'A short report on what I learned in about six months of using AI for everything: my projects, the skills I taught Claude, the lessons, and what I think comes next. It looks like a field notebook, with a three minute video at the top.',
+      why: 'I wanted one place someone could stop by and scan to see what I have done and learned so far. If someone only watches the video, they get it.',
+      learned: '',
+      status: 'Live',
+      statusVariant: 'success',
+      url: 'https://crutastic.com/six-months-of-ai/',
+      device: 'laptop',
+      accent: 'var(--cs-color-navy)',
+      shot: 'six-months-of-ai.jpg'
+    },
+    {
       id: 'art-director',
       group: 'The Studio',
       title: 'Art Director',

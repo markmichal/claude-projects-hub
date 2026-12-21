@@ -21,6 +21,9 @@
    none   for a project with nothing to open: a short line saying why.
 */
 window.HUB_LINKS = {
+  'six-months-of-ai': {
+    links: [{ label: 'Read the report', url: 'https://crutastic.com/six-months-of-ai/' }]
+  },
   'qr-maker': {
     demo: 'qrmaker/',
     links: [
