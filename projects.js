@@ -31,7 +31,7 @@ window.HUB_PROJECTS = {
       created: '2026-12-19',
       what: 'A short report on what I learned in about six months of using AI for everything: my projects, the skills I taught Claude, the lessons, and what I think comes next. It looks like a field notebook, with a three minute video at the top.',
       why: 'I wanted one place someone could stop by and scan to see what I have done and learned so far. If someone only watches the video, they get it.',
-      learned: 'I learned some cool effects that I can add to a website as the user scrolls down. And I learned that I can use the API with Nano Banana to make images for the website and videos, which worked really well.',
+      learned: 'I learned some cool effects that I can add to a website as the user scrolls down. And I learned that I can use the API with Nano Banana to make images for the website and videos, which worked really well. I also learned that projects.crutastic.com works differently from crutastic.com/projects, and the /projects kind is a lot easier to set up.',
       status: 'Live',
       statusVariant: 'success',
       url: 'https://crutastic.com/six-months-of-ai/',
